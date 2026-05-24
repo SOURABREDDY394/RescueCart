@@ -1,161 +1,136 @@
-# Valkey E-Commerce Demo
+# RescueCart AI
 
-An e-commerce platform starter built with React, designed to showcase [Valkey](https://valkey.io/) capabilities across multiple subsystems. Created for the **Build Beyond Limits** hackathon powered by Valkey, hosted by React Hyderabad.
+**Trust-Based Real-Time Surplus Commerce Powered by Valkey**
 
-## Overview
+RescueCart AI is a hackathon demo that converts surplus inventory into time-sensitive rescue opportunities. Instead of a normal e-commerce clone, `/rag-mart` presents a real-time surplus marketplace where users can reserve bakery boxes, veggie packs, meal combos, grocery surplus, electronics surplus, and household essentials before they become waste.
 
-This project provides a fully-featured e-commerce frontend that teams can extend with Valkey-powered backend services including authentication, search, caching, real-time recommendations, and more.
+The current luxury "Bespoke Heritage" direction is not the final product direction. The frontend story, UI, sections, labels, and demo flow now follow the RescueCart AI surplus marketplace PRD while preserving the Valkey-backed backend work.
 
-## Tech Stack
+## What Valkey Powers
 
-**Frontend:**
-- React 18 (Create React App)
-- React Router v6
-- Bootstrap 5 + SCSS
-- Phosphor Icons, React Slick, AOS animations
+| Capability | Valkey usage |
+| --- | --- |
+| Cart and reservations | Cart/reservation hashes keyed by logged-in demo email with pickup phone metadata |
+| Trending surplus | Sorted sets rank live item views and rescue reservations |
+| Search analytics | Counters track item discovery and marketplace browsing |
+| Rate limiting | Demo metrics include API guardrail observability for checkout spikes |
+| Activity logs | Lists store reservation, login, checkout, and admin activity |
+| Recommendation cache | Category recommendation payloads are cached with TTL for fast replacement suggestions |
+| Seller trust | Sorted sets hold seller trust/rating metrics for admin visibility |
+| Admin observability | The dark Ops Command Center reads Valkey-backed metrics and logs |
 
-**Backend (to be implemented by teams):**
-- [Valkey Bundle](https://github.com/valkey-io/valkey-bundle) (all modules included)
+If Valkey is unavailable during a local preview, the backend falls back to in-memory state so the UI can still be judged. Docker is the recommended setup because it runs frontend, backend, and Valkey together.
 
-## Prerequisites
+## Demo Authentication
 
-- [Node.js](https://nodejs.org/) (v16 or higher recommended)
-- npm (comes with Node.js)
-- [Docker](https://www.docker.com/) (for running Valkey)
+Authentication is intentionally demo-friendly:
 
-## Getting Started
+- Use any valid-looking email, such as `judge@example.com`.
+- No OAuth or complex auth is required.
+- The frontend stores the demo session locally so refresh does not immediately log out.
+- Phone number is optional.
+- Add a phone number during login/profile or reservation checkout to show pickup update contact info.
+- Cart and reservation state are connected to the logged-in email session.
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/opensource-for-valkey/valkey-ecommerce-demo.git
-cd valkey-ecommerce-demo
-```
-
-### 2. Start Valkey
-
-Pull and run the Valkey bundle image which includes all modules:
+## Run With Docker
 
 ```bash
-docker pull valkey/valkey-bundle:9-alpine
-docker run -d --name valkey -p 6379:6379 valkey/valkey-bundle:9-alpine
+docker compose up --build
 ```
 
-### 3. Install frontend dependencies
+Open:
+
+- Frontend: [http://localhost:3000/rag-mart](http://localhost:3000/rag-mart)
+- Backend health: [http://localhost:4000/api/health](http://localhost:4000/api/health)
+
+Docker services:
+
+- `frontend`: React production build served by nginx
+- `backend`: Express API for sessions, carts, reservations, checkout, metrics
+- `valkey`: Valkey server used by the backend through `VALKEY_URL=redis://valkey:6379`
+
+Validate the compose file:
+
+```bash
+docker compose config
+```
+
+## Run Locally Without Docker
+
+Start Valkey:
+
+```bash
+docker run --rm -p 6379:6379 --name rescuecart-valkey valkey/valkey:8-alpine
+```
+
+Start the backend:
+
+```bash
+cd backend
+npm install
+$env:VALKEY_URL="redis://localhost:6379"
+npm start
+```
+
+Start the frontend in another terminal:
 
 ```bash
 cd frontend
 npm install
-```
-
-### 4. Run the frontend
-
-```bash
+$env:REACT_APP_API_URL="http://localhost:4000/api"
 npm start
 ```
 
-The app will be available at [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000/rag-mart](http://localhost:3000/rag-mart).
 
-## Running Tests
+## Verify Valkey Is Working
 
-The frontend uses Jest and React Testing Library (included with Create React App).
-
-```bash
-cd frontend
-
-# Run tests in watch mode (interactive)
-npm test
-
-# Run tests once (CI mode)
-CI=true npm test
-
-# Run tests with coverage report
-CI=true npm test -- --coverage
-```
-
-## Building for Production
+Health check:
 
 ```bash
-cd frontend
-npm run build
+curl http://localhost:4000/api/health
 ```
 
-This creates an optimized production build in the `frontend/build` folder.
+Expected `valkey` value when connected:
 
-## Project Structure
-
-```
-valkey-ecommerce-demo/
-├── frontend/                  # React application
-│   ├── public/
-│   │   └── assets/           # Static CSS, JS, images
-│   ├── src/
-│   │   ├── components/       # Reusable UI components (header, footer, cards, etc.)
-│   │   ├── helper/           # Utility components (animations, preloader, scroll)
-│   │   ├── pages/            # Page-level components
-│   │   │   ├── HomePageOne.jsx
-│   │   │   ├── ShopPage.jsx
-│   │   │   ├── CartPage.jsx
-│   │   │   ├── CheckoutPage.jsx
-│   │   │   ├── ProductDetailsPageOne.jsx
-│   │   │   ├── AccountPage.jsx
-│   │   │   ├── WishlistPage.jsx
-│   │   │   ├── VendorPage.jsx
-│   │   │   ├── BlogPage.jsx
-│   │   │   └── ...
-│   │   ├── App.js            # Root component with routing
-│   │   └── index.js          # Entry point
-│   └── package.json
-├── documentation/            # Project documentation site
-└── README.md
+```json
+{
+  "ok": true,
+  "service": "RescueCart AI API",
+  "valkey": "connected"
+}
 ```
 
-## Hackathon Challenge Areas
-
-Teams will implement backend subsystems using Valkey:
-
-| Subsystem | Description |
-|-----------|-------------|
-| User Authentication | Login, registration, session management |
-| Catalog | Product catalog with DocumentDB |
-| Shopping Cart | Cart management with coupon support |
-| Trending Products | Track and display trending items |
-| Ads | Advertisement placement and targeting |
-| Full-Text Search | Product search with Valkey Search |
-| Vector Similarity Search | Semantic product search |
-| Analytics | Metrics with Prometheus |
-| Observability | Logging and tracing with OpenSearch |
-| Checkout | Order processing with inventory tracking |
-| Delivery | Delivery tracking with geolocation |
-| Rate Limiting | API rate limiting |
-| Real-time Recommendations | Personalized product suggestions |
-| Agentic Search | AI-powered search experience |
-
-## Connecting to Valkey
-
-Use the [valkey-bundle](https://github.com/valkey-io/valkey-bundle) Docker image to access all Valkey modules:
+Inspect Valkey keys:
 
 ```bash
-docker pull valkey/valkey-bundle:9-alpine
-docker run -d --name valkey -p 6379:6379 valkey/valkey-bundle:9-alpine
-```
-
-Connect from your backend service:
-```
-Host: localhost
-Port: 6379
+docker exec -it rescuecart-valkey valkey-cli keys "rescuecart:*"
+docker exec -it rescuecart-valkey valkey-cli zrevrange rescuecart:trending 0 -1 WITHSCORES
+docker exec -it rescuecart-valkey valkey-cli lrange rescuecart:activity 0 10
 ```
 
 ## Useful Commands
 
 | Command | Description |
-|---------|-------------|
-| `npm start` | Start development server |
-| `npm test` | Run tests in watch mode |
-| `CI=true npm test` | Run tests once |
-| `CI=true npm test -- --coverage` | Run tests with coverage |
-| `npm run build` | Create production build |
-| `docker exec -it valkey valkey-cli` | Open Valkey CLI |
+| --- | --- |
+| `cd frontend && npm run build` | Verify the React build |
+| `cd backend && npm start` | Run the API locally |
+| `docker compose up --build` | Recommended judging setup |
+| `docker compose config` | Validate Docker configuration |
+| `curl http://localhost:4000/api/health` | Check backend and Valkey status |
+
+## Project Structure
+
+```text
+RAG-MART/
+├── backend/                 # Express + Valkey API
+├── frontend/                # React application
+│   └── src/pages/
+│       ├── RagMartPage.jsx  # RescueCart AI marketplace
+│       └── RagMartPage.css  # New design direction
+├── docker-compose.yml
+└── README.md
+```
 
 ## License
 
