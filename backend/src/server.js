@@ -149,7 +149,7 @@ const memory = {
   activity: [
     "Memory fallback initialized for local preview",
     "Recommendation cache warmed with 45s TTL",
-    "Seller trust metrics loaded for RescueCart AI"
+    "Seller trust metrics loaded for RescueCart"
   ],
   metrics: {
     reservations: 0,
@@ -266,7 +266,7 @@ async function connectValkey() {
 app.get("/api/health", async (req, res) => {
   res.json({
     ok: true,
-    service: "RescueCart AI API",
+    service: "RescueCart API",
     valkey: valkeyReady ? "connected" : "memory fallback",
     valkeyUrl: VALKEY_URL
   });

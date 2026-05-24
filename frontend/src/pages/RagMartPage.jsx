@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  Activity,
   Basket,
+  CaretRight,
   CheckCircle,
   Clock,
   Cpu,
@@ -13,6 +13,7 @@ import {
   Minus,
   Package,
   Plus,
+  SealPercent,
   ShieldCheck,
   ShoppingCartSimple,
   SignOut,
@@ -786,9 +787,9 @@ function RagMartPage() {
   return (
     <main className="rescuecart-page">
       <header className="rc-header">
-        <a href="#top" className="rc-brand" aria-label="RescueCart AI home">
+        <a href="#top" className="rc-brand" aria-label="RescueCart home">
           <span className="rc-brand__mark"><Leaf size={21} weight="fill" /></span>
-          <span>RescueCart <b>AI</b></span>
+          <span>RescueCart</span>
         </a>
         <div className="rc-header-search">
           <MagnifyingGlass size={18} />
@@ -823,28 +824,52 @@ function RagMartPage() {
 
       <section id="top" className="rc-market-hero rc-reveal">
         <div className="rc-hero-copy">
-          <span className="rc-eyebrow">Live surplus marketplace</span>
+          <span className="rc-eyebrow">Neighborhood surplus marketplace</span>
           <h1>Rescue surplus deals near you</h1>
-          <p>Find discounted food, groceries, electronics, and essentials before they expire or go unused.</p>
+          <p>Find discounted food, groceries, electronics, and essentials from trusted local sellers before they expire or go unused.</p>
           <div className="rc-hero-actions">
             <a className="rc-primary" href="#deals">Browse deals</a>
             <button className="rc-secondary" onClick={() => setCartOpen(true)}>View cart</button>
           </div>
           <div className="rc-trust-badges">
-            <span><Clock size={15} /> Real-time reservations</span>
-            <span><UserCircle size={15} /> Pickup contact saved</span>
-            <span><Activity size={15} /> Valkey-backed activity</span>
+            <span><Clock size={15} /> Live pickup windows</span>
+            <span><ShieldCheck size={15} /> Trusted local sellers</span>
+            <span><SealPercent size={15} /> Up to 70% off</span>
           </div>
         </div>
-        <div className="rc-demo-status">
-          <span>Backend status</span>
-          <strong>{backendLabel}</strong>
-          <small>{metrics.valkeyStatus === "connected" ? "Valkey connected" : "Memory fallback for local preview"}</small>
+        <div className="rc-market-board">
+          <div className="rc-market-board__top">
+            <span>Today nearby</span>
+            <strong>{items.length} live deals</strong>
+          </div>
+          {items.slice(0, 3).map((item) => (
+            <button className="rc-board-row" key={item.id} onClick={() => setSellerFilter(item.seller)}>
+              <ProductImage src={item.image} alt={item.name} />
+              <span>
+                <b>{item.name}</b>
+                <small>{item.distance} · pickup {item.pickupWindow}</small>
+              </span>
+              <CaretRight size={18} />
+            </button>
+          ))}
           <div className="rc-status-mini">
-            <b>{cartCount}</b>
-            <span>cart items</span>
+            <b>{backendLabel}</b>
+            <span>admin mode in Ops</span>
           </div>
         </div>
+      </section>
+
+      <section className="rc-feature-strip rc-reveal" aria-label="Featured rescue deals">
+        {items.slice(0, 3).map((item) => (
+          <article className="rc-feature-card" key={item.id}>
+            <ProductImage src={item.image} alt={item.name} />
+            <div>
+              <span>{item.category}</span>
+              <strong>{item.name}</strong>
+              <small>{formatMoney(item.rescuePrice)} · {item.discount}% off</small>
+            </div>
+          </article>
+        ))}
       </section>
 
       <section className="rc-filter-panel rc-reveal" aria-label="Search and filters">

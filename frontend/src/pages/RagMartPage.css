@@ -7,15 +7,17 @@
   --rc-line: #dce9df;
   --rc-green: #19c86b;
   --rc-green-dark: #08733a;
+  --rc-lime: #dafa7a;
+  --rc-mint: #e6f8ed;
   --rc-soft: #f4faf5;
   --rc-white: #ffffff;
   --rc-shadow: 0 18px 48px rgba(15, 37, 23, 0.09);
   min-height: 100vh;
   padding-bottom: 78px;
   background:
-    radial-gradient(circle at 12% 8%, rgba(25, 200, 107, 0.16), transparent 30rem),
-    radial-gradient(circle at 88% 18%, rgba(7, 17, 11, 0.08), transparent 22rem),
-    linear-gradient(180deg, #f8fdf9 0%, #eef8f1 100%);
+    radial-gradient(circle at 10% 0%, rgba(218, 250, 122, 0.32), transparent 27rem),
+    radial-gradient(circle at 92% 10%, rgba(25, 200, 107, 0.16), transparent 25rem),
+    linear-gradient(180deg, #fbfefb 0%, #eef8f1 48%, #f7fbf8 100%);
   color: var(--rc-ink);
   font-family: "Geist", Inter, system-ui, sans-serif;
 }
@@ -194,17 +196,17 @@
 .rc-market-hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr) 390px;
   gap: 24px;
   align-items: stretch;
   margin-top: 28px;
-  padding: 28px;
+  padding: 32px;
   border: 1px solid rgba(220, 233, 223, 0.82);
-  border-radius: 24px;
+  border-radius: 30px;
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(239, 249, 241, 0.9)),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(238, 249, 241, 0.88) 58%, rgba(218, 250, 122, 0.18)),
     var(--rc-white);
-  box-shadow: var(--rc-shadow);
+  box-shadow: 0 28px 90px rgba(15, 37, 23, 0.11);
   overflow: hidden;
 }
 
@@ -222,7 +224,7 @@
   top: -70px;
   width: 190px;
   height: 190px;
-  background: rgba(25, 200, 107, 0.16);
+  background: rgba(218, 250, 122, 0.32);
 }
 
 .rc-market-hero::after {
@@ -234,7 +236,7 @@
 }
 
 .rc-hero-copy,
-.rc-demo-status {
+.rc-market-board {
   position: relative;
   z-index: 1;
 }
@@ -251,12 +253,12 @@
 }
 
 .rc-market-hero h1 {
-  max-width: 720px;
-  margin: 10px 0;
+  max-width: 680px;
+  margin: 12px 0;
   color: var(--rc-black);
-  font-size: clamp(36px, 5vw, 58px);
+  font-size: clamp(42px, 5.4vw, 70px);
   font-weight: 800;
-  line-height: 1;
+  line-height: 0.96;
 }
 
 .rc-market-hero p {
@@ -293,27 +295,82 @@
   font-weight: 800;
 }
 
-.rc-demo-status {
+.rc-market-board {
   display: grid;
-  align-content: center;
-  gap: 10px;
-  padding: 20px;
-  border: 1px solid rgba(25, 200, 107, 0.22);
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  align-content: start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(25, 200, 107, 0.24);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 18px 44px rgba(15, 37, 23, 0.08);
 }
 
-.rc-demo-status span,
-.rc-demo-status small {
+.rc-market-board__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px 8px;
+}
+
+.rc-market-board__top span,
+.rc-status-mini span {
   color: var(--rc-muted);
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
-.rc-demo-status strong {
+.rc-market-board__top strong {
   color: var(--rc-black);
   font-family: "JetBrains Mono", monospace;
-  font-size: 22px;
+  font-size: 15px;
+}
+
+.rc-board-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #e8f2eb;
+  border-radius: 20px;
+  background: #fbfefb;
+  color: var(--rc-ink);
+  text-align: left;
+}
+
+.rc-board-row:hover {
+  border-color: rgba(25, 200, 107, 0.48);
+  background: #f1fbf4;
+}
+
+.rc-board-row img {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.rc-board-row b,
+.rc-board-row small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rc-board-row b {
+  color: var(--rc-black);
+  font-weight: 900;
+}
+
+.rc-board-row small {
+  margin-top: 3px;
+  color: var(--rc-muted);
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .rc-status-mini {
@@ -322,12 +379,72 @@
   justify-content: space-between;
   padding: 12px;
   border-radius: 18px;
-  background: #eef9f1;
+  background: var(--rc-black);
+  color: var(--rc-white);
 }
 
 .rc-status-mini b {
+  color: var(--rc-lime);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+}
+
+.rc-status-mini span {
+  color: #c8d8cd;
+}
+
+.rc-feature-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: min(1240px, calc(100% - 32px));
+  margin: 16px auto 0;
+}
+
+.rc-feature-card {
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid rgba(220, 233, 223, 0.9);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 36px rgba(15, 37, 23, 0.06);
+}
+
+.rc-feature-card img {
+  width: 94px;
+  height: 78px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.rc-feature-card span,
+.rc-feature-card small,
+.rc-feature-card strong {
+  display: block;
+}
+
+.rc-feature-card span {
   color: var(--rc-green-dark);
-  font-size: 28px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.rc-feature-card strong {
+  overflow: hidden;
+  margin: 4px 0;
+  color: var(--rc-black);
+  font-size: 15px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rc-feature-card small {
+  color: var(--rc-muted);
+  font-weight: 800;
 }
 
 .rc-filter-panel {
@@ -1372,6 +1489,10 @@ button:active,
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .rc-feature-strip {
+    grid-template-columns: 1fr;
+  }
+
   .rc-filter-controls {
     align-items: flex-start;
     flex-direction: column;
@@ -1392,6 +1513,7 @@ button:active,
 @media (max-width: 640px) {
   .rc-header,
   .rc-market-hero,
+  .rc-feature-strip,
   .rc-filter-panel,
   .rc-products-section,
   .rc-dashboard-grid,
@@ -1417,7 +1539,7 @@ button:active,
     font-size: 16px;
   }
 
-  .rc-demo-status {
+  .rc-market-board {
     padding: 16px;
   }
 
